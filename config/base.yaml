@@ -1,0 +1,86 @@
+app:
+  name: "aegis"
+  version: "0.9.0"
+  logLevel: "debug"
+  port: 8080
+  environment: "development"
+
+postgres:
+  username: ${POSTGRES_USERNAME}
+  password: ${POSTGRES_PASSWORD}
+
+  host: ${POSTGRES_HOST}
+  port: 5432
+  sslmode: "disable"
+  maxConnections: 100
+
+  type: "postgres"
+  database: "app"
+
+redis:
+  host: ${REDIS_HOST:-localhost}
+  port: ${REDIS_PORT:-6379}
+  uri: ${REDIS_HOST:-localhost}:${REDIS_PORT:-6379}
+  skip_insecure: true
+  use_tls: true
+
+  username: ${REDIS_USERNAME:-""}
+  password: ${REDIS_PASSWORD:-""}
+
+  db: 0
+
+mongo:
+  username: ${MONGO_USERNAME}
+  password: ${MONGO_PASSWORD}
+
+  host: ${MONGO_HOST}
+  port: 27017
+
+  database: "app"
+
+auth:
+  secret: ${AUTH_SECRET:-secret}
+
+  google_client_id: ${GOOGLE_CLIENT_ID}
+  google_client_secret: ${GOOGLE_CLIENT_SECRET}
+  google_callback_url: ${GOOGLE_CALLBACK_URL}
+
+  github_client_id: ${GITHUB_CLIENT_ID}
+  github_client_secret: ${GITHUB_CLIENT_SECRET}
+  github_callback_url: ${GITHUB_CALLBACK_URL}
+
+  discord_client_id: ${DISCORD_CLIENT_ID}
+  discord_client_secret: ${DISCORD_CLIENT_SECRET}
+  discord_callback_url: ${DISCORD_CALLBACK_URL}
+
+kafka:
+  broker: "localhost:9092"
+  topic: "default"
+
+security:
+  csrf_secret: ${CSRF_SECRET:-secret}
+
+ratelimit:
+  enabled: true
+  default_strategy: "ip" # ip, user, global
+  storage: "redis" # redis, memory
+  window_type: "sliding" # sliding, fixed
+  block_duration: "24h"
+
+  # Default limit presets
+  presets:
+    low:
+      - limit: 30
+        period: "1m"
+      - limit: 500
+        period: "1h"
+    medium:
+      - limit: 60
+        period: "1m"
+      - limit: 1000
+        period: "1h"
+    high:
+      - limit: 120
+        period: "1m"
+      - limit: 2000
+        period: "1h"

@@ -1,0 +1,6 @@
+postgres:
+  sslmode: disable
+
+redis:
+  username: ""
+  use_tls: false

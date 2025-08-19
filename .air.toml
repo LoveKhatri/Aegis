@@ -1,0 +1,28 @@
+root = "."
+tmp_dir = "tmp"
+
+[build]
+# Use Makefile's dev command through infisical
+cmd = "go build -o server.exe cmd/main.go"
+bin = "./server.exe"
+full_bin = "./server.exe"
+include_ext = ["go"]
+exclude_dir = ["tmp", "vendor", "tests", "docs"]
+include_dir = []
+exclude_file = []
+delay = 1000 # ms
+stop_on_error = true
+log = "air_errors.log"
+
+[log]
+time = true
+main_only = false
+
+[color]
+main = "magenta"
+watcher = "cyan"
+build = "yellow"
+runner = "green"
+
+[misc]
+clean_on_exit = true

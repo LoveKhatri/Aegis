@@ -1,0 +1,14 @@
+run:
+  tests: true
+  timeout: 5m
+linters:
+  enable:
+    - errcheck
+    - gofmt
+    - goimports
+    - golint
+    - govet
+    - staticcheck
+    - structcheck
+    - unused
+    - varcheck

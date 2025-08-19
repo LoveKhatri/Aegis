@@ -1,0 +1,8 @@
+app:
+  environment: "production"
+
+redis:
+  skip_insecure: false
+
+postgres:
+  sslmode: "require"
